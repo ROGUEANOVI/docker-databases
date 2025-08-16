@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  mogodb7:
+    image: mongo:7.0
+    container_name: mongo7.0
+    restart: always
+    env_file:
+      - mongodb7.env
+    ports:
+      - "27016:27017"
+    volumes:
+      - 7_data:/data/db
+
+  mogodb8:
+    image: mongo:8.0
+    container_name: mongo8.0
+    restart: always
+    env_file:
+      - mongodb8.env
+    ports:
+      - "27018:27017"
+    volumes:
+      - 8_data:/data/db
+
+volumes:
+  7_data:
+  8_data:

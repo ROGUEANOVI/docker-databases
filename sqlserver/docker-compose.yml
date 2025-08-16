@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  sqlserver2019:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sqlserver2019
+    restart: always
+    env_file:
+      - sqlserver2019.env
+    ports:
+      - "14331:1433"
+    volumes:
+      - 2019_data:/var/opt/mssql
+
+  sqlserver2022:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver2022
+    restart: always
+    env_file:
+      - sqlserver2022.env
+    ports:
+      - "14332:1433"
+    volumes:
+      - 2022_data:/var/opt/mssql
+
+volumes:
+  2019_data:
+  2022_data:

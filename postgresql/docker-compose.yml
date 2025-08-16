@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  postgresql15:
+    image: postgres:15
+    container_name: postgresql15
+    restart: always
+    ports:
+      - 54321:5432
+    env_file:
+      - postgresql15.env
+    volumes:
+      - 15_data:/var/lib/postgresql/data
+    networks:
+      - network_postgres
+
+  postgresql16:
+    image: postgres:16
+    container_name: postgresql16
+    restart: always
+    ports:
+      - 54322:5432
+    env_file:
+      - postgresql16.env
+    volumes:
+      - 16_data:/var/lib/postgresql/data
+    networks:
+      - network_postgres
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin4
+    restart: always
+    ports:
+      - 8088:80
+    env_file:
+      - pgadmin4.env
+    networks:
+      - network_postgres
+
+volumes:
+  15_data:
+  16_data:
+
+networks:
+  network_postgres:

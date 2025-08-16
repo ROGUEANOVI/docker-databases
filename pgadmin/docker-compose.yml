@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin4
+    restart: always
+    ports:
+      - 8088:80
+    env_file:
+      - pgadmin4.env
+    networks:
+      - network_postgres
+      
+networks:
+  network_postgres:
